@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  monitoring-api:
+    build: .
+    container_name: realtime-monitoring-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PROJECT_NAME=Real-Time Monitoring API
+      - DATABASE_URL=sqlite:///./monitoring.db
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
